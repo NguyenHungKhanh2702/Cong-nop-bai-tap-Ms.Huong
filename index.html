@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cổng Nộp Bài Tập</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dải đèn Giáng sinh (tự động tạo bóng bằng JS theo chiều rộng màn hình) -->
+  <div class="christmas-lights" id="christmasLights"></div>
+
+<!-- Lớp sao nhấp nháy trên bầu trời -->
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+<!-- Mô đất tuyết uốn lượn ở nền dưới (nằm dưới cùng) -->
+  <div class="snow-hills" aria-hidden="true">
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+      <defs>
+        <!-- Màu tuyết lớp xa (trắng ánh xanh đêm để tạo chiều sâu) -->
+        <linearGradient id="hillBackGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.72" />
+        </linearGradient>
+        <!-- Màu tuyết lớp gần (trắng sáng như tuyết) -->
+        <linearGradient id="hillFrontGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="70%" stop-color="#f0f9ff" />
+          <stop offset="100%" stop-color="#dbeafe" />
+        </linearGradient>
+      </defs>
+
+      <!-- Lớp mô tuyết phía sau (theo đường line đỏ trên) -->
+      <path
+        d="M0,12 C180,85 330,115 470,108 C550,104 590,152 670,148 C840,136 1135,110 1440,22 L1440,360 L0,360 Z"
+        fill="url(#hillBackGrad)"
+      />
+
+      <!-- Lớp mô tuyết phía trước (theo đường line đỏ dưới) -->
+      <path
+        d="M0,235 C150,200 265,218 425,245 C565,268 690,255 865,238 C1045,222 1245,256 1440,244 L1440,360 L0,360 Z"
+        fill="url(#hillFrontGrad)"
+      />
+    </svg>
+  </div>
+  <!-- Lớp tuyết rơi (nằm phía sau box nội dung) -->
+  <canvas id="snowCanvas"></canvas>
+
+  <div class="container">
+    <h2>Nộp Bài Tập Trực Tuyến</h2>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="btnTabSubmit">Nộp bài tập</button>
+      <button type="button" class="tab-btn" id="btnTabFeedback">Xem nhận xét</button>
+    </div>
+
+    <div id="tabSubmit" class="tab-content active">
+      <div id="expiredNotice" class="expired-box" style="display: none;">
+        <h3>Đã hết hạn nộp bài</h3>
+        <p id="expiredText">Cổng nộp bài hiện đã đóng.</p>
+      </div>
+    <form id="uploadForm">
+      <div class="form-group">
+        <label for="studentName">Họ và tên học sinh *</label>
+        <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn A" required>
+      </div>
+
+      <div class="form-group">
+        <label for="studentClass">Lớp *</label>
+        <select id="studentClass" required>
+          <option value="">-- Chọn lớp --</option>
+          <option value="Kid 4">Kid 4</option>
+          <option value="Kid 5">Kid 5</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fileInput">Chọn tệp (Ảnh, Video, PDF, Word...) *</label>
+        <input type="file" id="fileInput" accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.zip" multiple required>
+        <div class="file-info" id="fileInfo">Dung lượng tối đa: 25 MB</div>
+      </div>
+
+      <button type="submit" id="submitBtn">Nộp bài ngay</button>
+    </form>
+
+    <div id="status"></div>
+    </div>
+
+    <div id="tabFeedback" class="tab-content">
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label for="searchName">Họ và tên học sinh *</label>
+          <input type="text" id="searchName" placeholder="Nhập đúng tên lúc nộp bài" required>
+        </div>
+
+        <div class="form-group">
+          <label for="searchClass">Lớp *</label>
+          <select id="searchClass" required>
+            <option value="">-- Chọn lớp --</option>
+            <option value="Kid 4">Kid 4</option>
+            <option value="Kid 5">Kid 5</option>
+          </select>
+        </div>
+
+        <button type="submit" id="searchBtn">Xem nhận xét</button>
+      </form>
+
+      <div id="feedbackResult"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

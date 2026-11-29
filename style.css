@@ -1,0 +1,627 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #0b192c 0%, #162e4d 60%, #1e3a5f 100%);
+  margin: 0;
+  padding: 90px 20px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Bầu trời sao nhấp nháy */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 68vh; /* Chỉ phân bố ở phần bầu trời phía trên mô tuyết */
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: starTwinkle var(--duration, 3s) infinite ease-in-out alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Một vài ngôi sao sáng có tia lấp lánh 4 cánh */
+.star.sparkle {
+  background: transparent;
+  box-shadow: none !important;
+}
+
+.star.sparkle::before,
+.star.sparkle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: #fef9c3;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px 1px rgba(254, 249, 195, 0.9);
+}
+
+.star.sparkle::before {
+  width: 100%;
+  height: 24%;
+}
+
+.star.sparkle::after {
+  width: 24%;
+  height: 100%;
+}
+
+@keyframes starTwinkle {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Mô đất tuyết nền dưới */
+.snow-hills {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 46vh;
+  min-height: 280px;
+  max-height: 520px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snow-hills svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Lớp tuyết rơi phía sau */
+#snowCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Dải đèn vòng cung trên cùng */
+/* Dải đèn vòng cung trên cùng */
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 130px;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.lights-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.light-bulb {
+  position: absolute;
+  width: 12px;
+  height: 20px;
+  border-radius: 50% 50% 45% 45%;
+  transform: translateX(-50%);
+  transform-origin: 50% -5px; /* THÊM MỚI: Cố định tâm xoay đúng chỗ đui đèn bám vào dây */
+  /* SỬA: Gộp nhấp nháy (twinkle) + đung đưa (bulbSway) */
+  animation:
+    twinkle 1.8s infinite ease-in-out alternate var(--twinkle-delay, 0s),
+    bulbSway var(--sway-duration, 3.6s) ease-in-out var(--sway-delay, 0s) infinite;
+}
+
+/* Đui đèn gắn vào dây */
+.light-bulb::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  background: #1e293b;
+  border-radius: 2px;
+}
+
+/* Màu sắc 4 loại bóng đèn (đổi animation-delay thành biến --twinkle-delay để không đè lên nhịp lắc) */
+.bulb-red {
+  background: #ff4d4d;
+  box-shadow: 0 2px 16px 3px rgba(255, 77, 77, 0.9);
+}
+.bulb-gold {
+  background: #fbbf24;
+  box-shadow: 0 2px 16px 3px rgba(251, 191, 36, 0.9);
+  --twinkle-delay: 0.45s;
+}
+.bulb-green {
+  background: #22c55e;
+  box-shadow: 0 2px 16px 3px rgba(34, 197, 94, 0.9);
+  --twinkle-delay: 0.9s;
+}
+.bulb-blue {
+  background: #38bdf8;
+  box-shadow: 0 2px 16px 3px rgba(56, 189, 248, 0.9);
+  --twinkle-delay: 1.35s;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.45;
+    filter: brightness(0.8);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+/* THÊM MỚI: Hiệu ứng đung đưa theo gió (dùng rotate riêng để không hỏng translateX) */
+@keyframes bulbSway {
+  0%, 100% {
+    rotate: -7deg;
+  }
+  25% {
+    rotate: 6deg;
+  }
+  50% {
+    rotate: -5deg;
+  }
+  75% {
+    rotate: 9deg;
+  }
+}
+
+/* Khung nội dung tông sáng băng tuyết + bóng đổ sâu */
+/* Khung nội dung tông sáng băng tuyết + tuyết phủ đỉnh */
+.container {
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(
+    180deg,
+    rgba(125, 211, 252, 0.15) 0%,
+    rgba(56, 189, 248, 0.72) 55%,
+    rgba(14, 165, 233, 0.7) 100%
+  );
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  padding: 48px 30px 32px; /* Tăng khoảng trống trên để tuyết không che tiêu đề */
+  border-radius: 18px;
+  border-top: none; /* Bỏ viền trên để tuyết phủ liền mạch */
+  box-shadow:
+    0 28px 50px rgba(0, 0, 0, 0.78),
+    0 14px 24px rgba(0, 0, 0, 0.65),
+    0 4px 10px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 480px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(28px) scale(0.96);
+  transition:
+    opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 1.4s;
+  will-change: opacity, transform;
+}
+
+/* Trạng thái hiện ra mượt mà */
+.container.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Lớp tuyết phủ mềm nhấp nhô tự nhiên trên đỉnh Box */
+.container::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 0;
+  right: 0;
+  height: 69px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 42' preserveAspectRatio='none'%3E%3Cpath d='M0,14 C12,2 40,2 68,5 C115,0 165,6 220,2 C285,-1 350,6 410,3 C445,1 470,4 480,14 L480,27 C468,36 456,22 438,24 C416,26 404,35 382,25 C362,16 346,28 322,22 C298,17 282,34 256,24 C232,15 212,27 186,21 C160,16 144,33 118,24 C94,16 76,26 52,22 C32,19 18,35 4,26 C1,24 0,21 0,14 Z' fill='%23bae6fd'/%3E%3Cpath d='M0,12 C12,1 40,1 68,4 C115,-1 165,5 220,1 C285,-2 350,5 410,2 C445,0 470,3 480,12 L480,23 C468,31 456,18 438,20 C416,22 404,31 382,21 C362,12 346,24 322,18 C298,13 282,29 256,20 C232,11 212,23 186,17 C160,12 144,28 118,20 C94,12 76,22 52,18 C32,15 18,30 4,22 C1,20 0,17 0,12 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(14, 116, 144, 0.14));
+  pointer-events: none;
+  z-index: 2;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 22px;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 0.2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #e0f2fe;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="file"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(186, 230, 253, 0.6);
+  border-radius: 10px;
+  font-size: 15px;
+  color: #0f172a;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #ffffff;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(186, 230, 253, 0.35);
+}
+
+.file-info {
+  font-size: 13px;
+  color: #e0f2fe;
+  margin-top: 6px;
+}
+
+/* Nút bấm có tuyết phủ mềm mịn phía trên */
+/* Nút bấm phủ tuyết khít mép trên, không lộ viền đỏ */
+button {
+  position: relative;
+  width: 100%;
+  padding: 24px 12px 13px;
+  margin-top: 6px;
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    inset 0 -3px 0 rgba(127, 29, 29, 0.55),
+    0 6px 16px rgba(185, 28, 28, 0.35);
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+/* Lớp tuyết mềm nhấp nhô ngẫu nhiên ôm khít đỉnh nút */
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 33px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 28' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L360,0 L360,16 C352,25 342,12 326,15 C308,18 296,26 276,16 C258,8 242,19 220,13 C198,8 184,24 160,15 C138,7 120,18 96,13 C74,9 58,25 36,15 C20,8 10,22 0,15 Z' fill='%23dbeafe'/%3E%3Cpath d='M0,0 L360,0 L360,12 C352,21 342,9 326,12 C308,15 296,22 276,12 C258,5 242,15 220,10 C198,5 184,20 160,11 C138,4 120,14 96,10 C74,6 58,21 36,12 C20,5 10,18 0,11 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 2px 1px rgba(127, 29, 29, 0.70))
+    drop-shadow(0 4px 4px rgba(0, 0, 0, 0.30));
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.18);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 -3px 0 rgba(127, 29, 29, 0.45),
+    0 0 22px rgba(248, 113, 113, 0.85),
+    0 8px 20px rgba(220, 38, 38, 0.65);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(1.05);
+}
+
+button:disabled {
+  background: #94a3b8;
+  border-color: #64748b;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Các kiểu hộp thông báo trạng thái */
+#status {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  display: none;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#status.loading {
+  position: relative;
+  padding: 14px 16px 22px 54px;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.65) 0%,
+    rgba(14, 116, 144, 0.55) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f0f9ff;
+  border: 1.5px solid rgba(125, 211, 252, 0.5);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  animation: fadeSlideIn 0.35s ease;
+}
+
+/* Bông tuyết trắng tinh (SVG), không viền đen, xoay chậm mượt */
+#status.loading::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='2' x2='12' y2='22'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cline x1='4.93' y1='4.93' x2='19.07' y2='19.07'/%3E%3Cline x1='19.07' y1='4.93' x2='4.93' y2='19.07'/%3E%3Cpath d='M9 5l3 3 3-3M9 19l3-3 3 3M5 9l3 3-3 3M19 9l-3 3 3 3'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.95));
+  animation: snowSpin 8s linear infinite; /* Chỉnh tốc độ xoay ở số 6s này */
+}
+
+/* Thanh tiến trình chạy theo biến --progress từ JS */
+#status.loading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--progress, 12%);
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #38bdf8,
+    #38bdf8 10px,
+    #e0f2fe 10px,
+    #e0f2fe 20px
+  );
+  background-size: 28px 28px;
+  border-radius: 0 3px 3px 0;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+  transition: width 0.45s ease;
+  animation: loadingBarMove 0.8s linear infinite;
+}
+
+@keyframes snowSpin {
+  from {
+    transform: translateY(-55%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-55%) rotate(360deg);
+  }
+}
+
+@keyframes loadingBarMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 28px 0;
+  }
+}
+
+.success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* --- PHẦN TAB & TRA CỨU NHẬN XÉT (ĐỒNG BỘ STYLE NÚT CŨ) --- */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  opacity: 0.55; /* Nút chưa chọn sẽ hơi mờ xuống */
+}
+
+/* Thu ngắn độ rủ tuyết riêng cho 2 nút chuyển tab */
+.tab-btn::before {
+  height: 22px; /* Giảm từ 33px xuống 14px (bạn có thể chỉnh 12px - 16px tùy mắt) */
+}
+
+.tab-btn:hover {
+  opacity: 0.85;
+}
+
+.tab-btn.active {
+  opacity: 1; /* Nút đang chọn sáng rõ 100% với đầy đủ hiệu ứng của bạn */
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.expired-box {
+  position: relative;
+  text-align: center;
+  padding: 20px 18px;
+  margin-bottom: 18px; /* Tách khỏi ô Họ và tên bên dưới */
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.55) 0%,
+    rgba(127, 29, 29, 0.45) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(254, 202, 202, 0.45);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  animation: fadeSlideIn 0.6s ease;
+}
+
+/* Icon đồng hồ tự hiện phía trên tiêu đề */
+.expired-box::before {
+  content: '⏳';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 10px;
+  font-size: 20px;
+  background: rgba(239, 68, 68, 0.25);
+  border: 1px solid rgba(252, 165, 165, 0.5);
+  border-radius: 50%;
+  box-shadow: 0 0 26px rgba(248, 113, 113, 0.95);
+}
+
+.expired-box h3 {
+  margin: 0 0 6px 0;
+  color: #fef2f2;
+  font-size: 17px;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.expired-box p {
+  margin: 0;
+  color: #e0f2fe;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#feedbackResult {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: none;
+  line-height: 1.6;
+}
+
+.feedback-card {
+  background: #f8fafc;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.feedback-meta {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.feedback-body {
+  white-space: pre-wrap;
+  color: #0f172a;
+}
+
+/* Tối ưu hiển thị trên điện thoại */
+@media (max-width: 480px) {
+  body {
+    padding: 130px 12px 16px;
+    align-items: flex-start;
+  }
+
+  .container {
+    padding: 40px 16px 24px;
+    border-radius: 14px;
+  }
+
+  /* Thêm mới đoạn này để lớp tuyết trên điện thoại gọn và cao lên */
+  .container::before {
+    height: 70px; /* Giảm từ 48px xuống 36px (muốn cao nữa thì giảm xuống 32px) */
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  input[type="text"],
+  input[type="file"],
+  select {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  button {
+    padding: 19px 12px 14px;
+    font-size: 16px;
+  }
+
+  .snow-hills {
+    height: 24vh;
+    min-height: 150px;
+  }
+}
